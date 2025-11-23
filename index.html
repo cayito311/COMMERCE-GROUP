@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commerce Group – Joyería & Diseño de Lujo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gold: #f4e4c1;
+        }
+
+        body {
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 5px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10,10,10,0.7), rgba(26,26,26,0.8)),
+                        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1600');
+            background-size: cover;
+            background-position: center;
+            animation: zoomIn 20s ease infinite alternate;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10,10,10,0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+            color: var(--light-gold);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #c99a2e);
+            color: var(--dark);
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 2px;
+            height: 30px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 120px 8%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--gold);
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* EMPRESAS */
+        .empresas {
+            background: var(--dark-gray);
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateX(5px);
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .about-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        .about-img {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .about-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.2), transparent);
+        }
+
+        /* VALORES */
+        .valores {
+            background: var(--dark-gray);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-box {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .value-box:hover {
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .value-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .value-box p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* TESTIMONIOS */
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimony {
+            padding: 40px 35px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .testimony::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0.2;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .testimony:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .testimony p {
+            font-style: italic;
+            color: #ddd;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .testimony span {
+            display: block;
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            text-align: center;
+            padding: 100px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1), transparent 70%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            color: #bbb;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        footer p {
+            color: #777;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .card-container, .values-grid, .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ANIMACIONES DE SCROLL */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">COMMERCE GROUP</div>
+        <ul class="nav-links">
+            <li><a href="#empresas">Empresas</a></li>
+            <li><a href="#about">Nosotros</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>COMMERCE GROUP</h1>
+            <p class="hero-subtitle">Excelencia en Joyería & Diseño de Lujo</p>
+            <button class="btn-primary" onclick="document.getElementById('empresas').scrollIntoView({behavior: 'smooth'})">
+                Descubre Más
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- EMPRESAS -->
+    <section id="empresas" class="section empresas">
+        <h2 class="section-title fade-in">Nuestras Empresas</h2>
+        <p class="section-subtitle fade-in">Tres marcas, una visión de excelencia</p>
+
+        <div class="card-container">
+            <div class="card fade-in">
+                <div class="card-icon">✨</div>
+                <h3>NextGens</h3>
+                <p>Innovación en diseño y branding para marcas de lujo que buscan destacar en el mercado global.</p>
+                <button class="btn-secondary">Explorar</button>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">💎</div>
+                <h3>NahyGold</h3>
+                <p>Joyería artesanal de alta calidad con piezas únicas que cuentan historias de elegancia atemporal.</p>
+                <button class="btn-secondary">Ver Catálogo</button>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-icon">🌿</div>
+                <h3>Emerald Splash</h3>
+                <p>Especialistas en esmeraldas certificadas: desde la extracción hasta la comercialización premium.</p>
+                <button class="btn-secondary">Descubrir</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="about-grid">
+            <div class="about-content fade-in">
+                <h2>Artesanía que Trasciende</h2>
+                <p>
+                    En Commerce Group, fusionamos siglos de tradición joyera con la innovación más avanzada. 
+                    Cada pieza que creamos es una obra de arte, diseñada para perdurar en el tiempo y crear 
+                    legados familiares.
+                </p>
+                <p>
+                    Nuestro compromiso con la excelencia nos ha posicionado como líderes en el mercado del lujo, 
+                    donde cada detalle cuenta una historia y cada diseño refleja nuestra pasión por la perfección.
+                </p>
+            </div>
+            <div class="about-img fade-in">
+                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800" alt="Joyería de lujo">
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section id="valores" class="section valores">
+        <h2 class="section-title fade-in">Nuestros Pilares</h2>
+        <p class="section-subtitle fade-in">Los valores que nos definen</p>
+
+        <div class="values-grid">
+            <div class="value-box fade-in">
+                <div class="value-icon">👑</div>
+                <h3>Excelencia</h3>
+                <p>Cada pieza cumple con los estándares más exigentes de calidad internacional.</p>
+            </div>
+
+            <div class="value-box fade-in">
+                <div class="value-icon">🚀</div>
+                <h3>Innovación</h3>
+                <p>Combinamos técnicas ancestrales con tecnología de vanguardia.</p>
+            </div>
+
+            <div class="value-box fade-in">
+                <div class="value-icon">💫</div>
+                <h3>Autenticidad</h3>
+                <p>Materiales 100% genuinos con certificación y trazabilidad completa.</p>
+            </div>
+
+            <div class="value-box fade-in">
+                <div class="value-icon">🤝</div>
+                <h3>Confianza</h3>
+                <p>Décadas de experiencia respaldando cada una de nuestras creaciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="section">
+        <h2 class="section-title fade-in">Experiencias que Brillan</h2>
+        <p class="section-subtitle fade-in">La voz de nuestros clientes</p>
+
+        <div class="testimonials-container">
+            <div class="testimony fade-in">
+                <p>La calidad de NahyGold supera cualquier expectativa. Cada pieza es una inversión en elegancia eterna.</p>
+                <span>— Isabel Martínez, Coleccionista</span>
+            </div>
+
+            <div class="testimony fade-in">
+                <p>NextGens transformó completamente nuestra identidad de marca. Su visión creativa es simplemente excepcional.</p>
+                <span>— Grupo Empresarial Premium</span>
+            </div>
+
+            <div class="testimony fade-in">
+                <p>Las esmeraldas de Emerald Splash son las más hermosas que he visto. Certificación impecable y servicio de primera clase.</p>
+                <span>— Roberto Chen, Comprador Internacional</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contacto" class="section cta">
+        <div class="cta-content fade-in">
+            <h2>Eleva tu Experiencia de Lujo</h2>
+            <p>Únete a la familia Commerce Group y descubre un mundo de excelencia sin límites</p>
+            <a href="https://wa.me/573180054426">
+                <button class="btn-primary">Contactar por WhatsApp</button>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Commerce Group – Donde el lujo se encuentra con la tradición</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer para animaciones
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
